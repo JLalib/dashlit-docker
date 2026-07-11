@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  dashlit:
+    image: lscr.io/linuxserver/dashmachine:latest
+    container_name: dashlit
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Madrid
+    volumes:
+      - /ruta/a/tus/archivos:/config
+      - /ruta/a/tus/iconos:/icons
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
